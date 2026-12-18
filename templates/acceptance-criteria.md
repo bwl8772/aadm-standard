@@ -44,6 +44,14 @@ _Observable conditions for “done.” Tie each item to a use case or BIS-lite c
 - [ ] <!-- user-facing help, flags, rollback notes -->
 - [ ] 
 
+### Live runtime proof (delete this section unless the change names a runtime mechanism)
+
+Use this section only when the change names an AI or model call, a schedule, a background job, a pipeline, or external I/O. Otherwise delete it. See [`../standards/live-runtime-proof.md`](../standards/live-runtime-proof.md).
+
+- [ ] The production entry point ran (`execution_count` greater than 0) and `primary_output_count` is greater than 0.
+- [ ] `fallback_used` is false. A unit test, stub, or fake model is not this proof.
+- [ ] Each required side effect is recorded as verified.
+
 ---
 
 ## Explicitly out of scope
