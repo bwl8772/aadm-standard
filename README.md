@@ -188,6 +188,7 @@ See [`examples/ai-task-assistant/`](examples/ai-task-assistant/) for a concrete 
 | Human in the loop + autonomy ladder | [`standards/human-in-the-loop.md`](standards/human-in-the-loop.md) |
 | UDALI ↔ AUTH enforcement mapping | [`standards/udali-auth-enforcement-mapping.md`](standards/udali-auth-enforcement-mapping.md) |
 | Evidence model | [`standards/evidence-model.md`](standards/evidence-model.md) |
+| Live runtime proof | [`standards/live-runtime-proof.md`](standards/live-runtime-proof.md) |
 | Universal engineering truths | [`standards/universal-engineering-truths.md`](standards/universal-engineering-truths.md) |
 | Engineering doctrine top 10 | [`standards/engineering-doctrine-top-10.md`](standards/engineering-doctrine-top-10.md) |
 | AI-coder hard stops | [`standards/ai-coder-hard-stops.md`](standards/ai-coder-hard-stops.md) |

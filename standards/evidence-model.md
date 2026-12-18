@@ -52,6 +52,7 @@ Blank cells in a matrix are non-conformant. Every row is one of the four values 
 - **Prose.** Documentation, narrative, or this standard's text is **framing**, not evidence.
 - **Verbal assurance.** "The team confirmed X works" is not an anchor.
 - **External vendor scores.** A score from a third-party tool is *one input* — not a substitute for repo-bound proof.
+- **A non-live run offered as live output.** A unit test, a stub, or a fake model does not prove that an enabled runtime mechanism produced output. See [`live-runtime-proof.md`](live-runtime-proof.md).
 
 ## Repository ownership
 
