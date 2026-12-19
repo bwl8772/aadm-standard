@@ -40,11 +40,11 @@ These rows describe **product placement** for one surface. Typical [UDALI layer 
 | **SIGL-01** | Database column | ~L4 | Tables, constraints, tenant scope |
 | **SIGL-02** | Schema mapping | ~L10 (persistence model) | ORM/schema rows ↔ columns |
 | **SIGL-03** | Typed contract / DTO | ~L7 | Versioned read/write shapes |
-| **SIGL-04** | Registry / enum | ~L8 | Phases, gate ids, 409 reason codes |
-| **SIGL-05** | Write command | ~L9 | Mutations, conflict emitters |
-| **SIGL-06** | Read query | ~L10 | Tenant-scoped reads |
+| **SIGL-04** | Registry / enum | ~L6, L7 (domain vocabulary, contract codes) | Phases, gate ids, 409 reason codes |
+| **SIGL-05** | Write command | ~L10 (behind the L9 port) | Mutations, conflict emitters |
+| **SIGL-06** | Read query | ~L10 (behind the L9 port) | Tenant-scoped reads |
 | **SIGL-07** | Read-model service | ~L13 | One assembler per surface route |
-| **SIGL-08** | Verdict producer | ~L13 | Server status / readiness / blocking |
+| **SIGL-08** | Verdict producer | ~L13 (rules in L6) | Server status / readiness / blocking |
 | **SIGL-09** | Action eligibility | ~L6, L11 | Allowed actions, phase gates |
 | **SIGL-10** | Single client mapper | ~L2 | Verdict → affordance (one resolver policy) |
 | **SIGL-11** | UI component | ~L1 | Dumb renderer of affordance only |

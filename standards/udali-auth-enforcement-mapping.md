@@ -42,8 +42,10 @@ This is not a substitute for designing per-feature placement — it is a default
 | Overlay | Responsibility | Forbidden behaviors | Primary AUTH controls |
 |---------|----------------|---------------------|------------------------|
 | Verification | Tests and checks mapped to risk | Runtime logic | AUTH-24, AUTH-48 *(c)*, AUTH-50 *(c)*, AUTH-51 *(c)* |
-| Release | CI/CD, config and secrets, release gates | Application logic | AUTH-41, AUTH-43, AUTH-52 *(c)* |
-| Observability | Logs, metrics, traces per layer | Application logic | AUTH-29, AUTH-30 |
+| Release | CI/CD, environments, flags, release gates | Application logic | AUTH-41, AUTH-42, AUTH-43, AUTH-52 *(c)* |
+| Observability | Audit logs, request correlation, decision records | Application logic; logging user content or secrets | AUTH-29, AUTH-30, AUTH-31 |
+
+Each overlay carries one authority domain from the [AUTH catalog](auth-catalog.md): Verification is Verification Authority (AUTH-24), Release is Deployment Authority (AUTH-41–43) and Observability is Observability Authority (AUTH-29–31). The *(c)* controls apply when the work includes AI. The layer that does the work emits the record or runs the check; the overlay asks whether it exists for every layer the change touches.
 
 ---
 
