@@ -64,7 +64,7 @@
 
 **Why.** Layer leakage is expensive to unwind and breaks reviewability.
 
-**Where to look.** [UDALI personas](../docs/udali-personas.md), [UDALI 22-layer model](../docs/udali-22-layer-model.md), [`udali-auth-enforcement-mapping.md`](udali-auth-enforcement-mapping.md).
+**Where to look.** [UDALI personas](../docs/udali-personas.md), [UDALI layer model](../docs/udali-layer-model.md), [`udali-auth-enforcement-mapping.md`](udali-auth-enforcement-mapping.md).
 
 ---
 

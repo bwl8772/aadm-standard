@@ -59,7 +59,7 @@ How to build systems that use agents, and what governs them. Assembles the agent
 | File | Topic |
 |------|-------|
 | [udali-layer-boundaries.md](udali-layer-boundaries.md) | Layer accountability |
-| [udali-auth-enforcement-mapping.md](udali-auth-enforcement-mapping.md) | L1–L22 × AUTH-NN matrix |
+| [udali-auth-enforcement-mapping.md](udali-auth-enforcement-mapping.md) | L1–L20 × AUTH-NN matrix |
 | [evidence-model.md](evidence-model.md) | Citation namespaces and binding rules |
 | [live-runtime-proof.md](live-runtime-proof.md) | Live proof for a runtime mechanism; unit, stub, and fake-model runs are not live proof |
 

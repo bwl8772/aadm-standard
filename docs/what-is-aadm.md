@@ -15,7 +15,7 @@ Fast iteration and agent assistance often collapse boundaries:
 AADM responds with a **small set of enforceable ideas**:
 
 1. **Intent before churn** — what you are building, for whom, and under what constraints is written down and revisable.  
-2. **Named layers and roles** — work is placed in a consistent model so handoffs are explicit (see [UDALI coding personas](udali-personas.md) and [UDALI 22-layer model](udali-22-layer-model.md)).  
+2. **Named layers and roles** — work is placed in a consistent model so handoffs are explicit (see [UDALI coding personas](udali-personas.md) and [UDALI layer model](udali-layer-model.md)).  
 3. **Human accountability** — people remain responsible for high-risk decisions; automation assists within declared limits ([Human in the loop](../standards/human-in-the-loop.md)).  
 4. **No accidental monolith of concerns** — unrelated responsibilities are not fused into a single unmaintainable surface ([No monolith rule](../standards/no-monolith-rule.md)).
 5. **Control wraps generation** — a model that can act is surrounded by deterministic code that decides whether each action is permitted ([Agent runtime harness](../standards/agent-runtime-harness.md)).
@@ -109,11 +109,11 @@ Use **SEAM-NN** archetypes ([`standards/seam-catalog.md`](../standards/seam-cata
 
 ## Relationship to UDALI
 
-**UDALI** names roles and delivery groupings used throughout AADM materials. Think of AADM as the **delivery posture** and UDALI as the **organizing map**. See [UDALI coding personas](udali-personas.md) for the five groupings (U, D, A, L, I) and [UDALI 22-layer model](udali-22-layer-model.md) for the optional **L1–L22** slice.
+**UDALI** names roles and delivery groupings used throughout AADM materials. Think of AADM as the **delivery posture** and UDALI as the **organizing map**. See [UDALI coding personas](udali-personas.md) for the five groupings (U, D, A, L, I) and [UDALI layer model](udali-layer-model.md) for the optional **L1–L20** slice.
 
 ## Next steps
 
-- [UDALI coding personas](udali-personas.md) and [UDALI 22-layer model](udali-22-layer-model.md)  
+- [UDALI coding personas](udali-personas.md) and [UDALI layer model](udali-layer-model.md)  
 - [Architecture principles](architecture-principles.md)  
 - [Build intent specification](build-intent-specification.md)  
 - [Glossary](glossary.md)  

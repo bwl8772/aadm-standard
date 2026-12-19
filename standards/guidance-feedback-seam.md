@@ -26,7 +26,7 @@ Use these terms in reviews: **verdict**, **resolver**, **affordance**, **class**
 | **Presentation** (colour, tooltip, modal shell) | **Unifier** band — dumb renderer only |
 | **Assurance** | **Sentinel** — declare horizontal seam **`guidance_feedback`** (finding id **`HORI_GUIDANCE_FEEDBACK`**) when this cross-cutting concern is in scope |
 
-Optional finer slice: many organizations map verdict production to **L13** in the [22-layer model](../docs/udali-22-layer-model.md).
+Optional finer slice: many organizations map verdict production to **L13** in the [UDALI layer model](../docs/udali-layer-model.md).
 
 ---
 

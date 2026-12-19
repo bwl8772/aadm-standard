@@ -118,7 +118,7 @@ Two constraints follow:
 | Durable run state persistence | **L10 (repository)**, with schema owned at **L5 (entity)** |
 | Memory provenance schema | **Designer** band — **L5** / **L7 (DTO)** |
 | Staleness and supersession rules | **L13 (service)** |
-| Drift and injection tests | **Integrator** band — **L21 (QA / verification)** |
+| Drift and injection tests | **Verification** overlay |
 
 Context assembly is a named module with an interface, not a string-building helper beside the prompt.
 

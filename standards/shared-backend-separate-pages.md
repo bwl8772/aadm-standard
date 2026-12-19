@@ -45,7 +45,7 @@ Treat this pattern as a strong fit when **three or more** of the following are t
 | **Designer (L4–L8)** | Shared schema, entities, DTOs, and meaning — one contract for the aggregate. |
 | **Adapter (L9–L12)** | Shared repositories, auth enforcement, caching strategy — not per-page forks. |
 | **Logician (L13–L16)** | Shared workflow and orchestration; one place for "what state allows what." |
-| **Integrator (L17–L22)** | Separate routes and UI entry points, tests and wiring that all call the same services or application APIs. |
+| **Integrator (L17–L20)** | Separate routes and UI entry points, tests and wiring that all call the same services or application APIs. |
 
 ---
 

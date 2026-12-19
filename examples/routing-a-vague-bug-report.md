@@ -53,9 +53,9 @@ Only after recon surfaces evidence do you classify:
 
 | Classification | Example finding |
 |----------------|-----------------|
-| **Enqueue failure** | Job never created → logic bug in trigger (Logician layer) |
-| **Delivery failure** | Job created, provider rejects → adapter/integration issue (Adapter layer) |
-| **Display failure** | Delivered but not shown → read-path or UI bug (Unifier layer) |
+| **Enqueue failure** | Job never created → logic bug in trigger (Logician band) |
+| **Delivery failure** | Job created, provider rejects → adapter/integration issue (Adapter band) |
+| **Display failure** | Delivered but not shown → read-path or UI bug (Unifier band) |
 | **Config/preference** | User opted out or flag disabled → not a bug, close ticket |
 
 Until you reach one of these classifications, **no code changes are allowed** (AADM: `rootCauseClassificationStatus: UNCLASSIFIED` → no fix).
@@ -66,7 +66,7 @@ Until you reach one of these classifications, **no code changes are allowed** (A
 
 Say recon found: jobs are created, but the email adapter silently swallows `429 Too Many Requests` from the provider and marks the job as "sent."
 
-**Classification:** Delivery failure — Adapter layer — provider rate-limit not surfaced.
+**Classification:** Delivery failure — Adapter band — provider rate-limit not surfaced.
 
 **Fix scope (narrow):**
 - Adapter: surface 429 as a retryable failure, not success

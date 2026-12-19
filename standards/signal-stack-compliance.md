@@ -33,22 +33,22 @@ Do **not** use **SIG** alone as a label when your product already uses “Signal
 
 ## Twelve stack layers (SIGL)
 
-These rows describe **product placement** for one surface. Typical [UDALI 22-layer](../docs/udali-22-layer-model.md) mapping is shown for orientation; organizations may align slices differently if handoffs stay explicit.
+These rows describe **product placement** for one surface. Typical [UDALI layer model](../docs/udali-layer-model.md) mapping is shown for orientation; organizations may align slices differently if handoffs stay explicit.
 
 | SIGL | Layer | Typical UDALI slice | What must be locatable |
 |------|-------|---------------------|-------------------------|
-| **SIGL-01** | Database column | ~L5 (persistence) | Tables, constraints, tenant scope |
-| **SIGL-02** | Schema mapping | ~L6 | ORM/schema rows ↔ columns |
+| **SIGL-01** | Database column | ~L4 | Tables, constraints, tenant scope |
+| **SIGL-02** | Schema mapping | ~L10 (persistence model) | ORM/schema rows ↔ columns |
 | **SIGL-03** | Typed contract / DTO | ~L7 | Versioned read/write shapes |
 | **SIGL-04** | Registry / enum | ~L8 | Phases, gate ids, 409 reason codes |
 | **SIGL-05** | Write command | ~L9 | Mutations, conflict emitters |
 | **SIGL-06** | Read query | ~L10 | Tenant-scoped reads |
-| **SIGL-07** | Read-model service | ~L11 | One assembler per surface route |
+| **SIGL-07** | Read-model service | ~L13 | One assembler per surface route |
 | **SIGL-08** | Verdict producer | ~L13 | Server status / readiness / blocking |
-| **SIGL-09** | Action eligibility | ~L14 | Allowed actions, phase gates |
-| **SIGL-10** | Single client mapper | ~L15 | Verdict → affordance (one resolver policy) |
-| **SIGL-11** | UI component | ~L21 | Dumb renderer of affordance only |
-| **SIGL-12** | Visibility / reveal | ~L22 | Hidden → shown → enabled → blocked; plus **run state** where the surface exposes an autonomous agent |
+| **SIGL-09** | Action eligibility | ~L6, L11 | Allowed actions, phase gates |
+| **SIGL-10** | Single client mapper | ~L2 | Verdict → affordance (one resolver policy) |
+| **SIGL-11** | UI component | ~L1 | Dumb renderer of affordance only |
+| **SIGL-12** | Visibility / reveal | ~L3 | Hidden → shown → enabled → blocked; plus **run state** where the surface exposes an autonomous agent |
 
 ---
 
@@ -118,7 +118,7 @@ Signal Stack is a **product lattice** for assurance—it is **not** a peer of **
 | **SEAM-NN** / **HORI_*** | Which boundary **types** are in scope (e.g. schema, **guidance_feedback**) |
 | **VERT_*** | Coarse UI→metal attestation hops |
 | **TRACE-NN** | Optional contract-drift **patterns** on handoffs |
-| **L1–L22** | UDALI **placement** (fine-grained) |
+| **L1–L20** | UDALI **placement** (fine-grained) |
 | **SIGL-NN** | Which **stack row** failed or is missing on a surface |
 | **SURF:&lt;name&gt;** | Optional tag for a completed surface column attestation |
 

@@ -44,7 +44,7 @@ Each slice is independently demoable or testable:
 | 6 | Accept/decline flow: validate token, create membership | L — L13 | Slices 2, 3 |
 | 7 | UI: invite form + pending list + status display | U — L1 | Slice 5 |
 | 8 | Admin revoke: permission check + status transition | L — L13, A — L10 | Slices 2, 5 |
-| 9 | Integration tests: full invite → accept → roster updated | I — L21 | All above |
+| 9 | Integration tests: full invite → accept → roster updated | Verification overlay | All above |
 
 ---
 

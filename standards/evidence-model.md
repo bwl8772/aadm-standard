@@ -12,7 +12,7 @@
 | `HANDOFF-NN` | Cross-layer handoff bug class | [`handoff-patterns.md`](handoff-patterns.md) |
 | `VERT_*` | Sentinel vertical attestation seam | [`sentinel-program.md`](sentinel-program.md) |
 | `HORI_*` | Sentinel horizontal attestation seam | [`sentinel-program.md`](sentinel-program.md) |
-| `L1`–`L22` | UDALI placement layer | [UDALI 22-layer model](../docs/udali-22-layer-model.md) |
+| `L1`–`L20` | UDALI placement layer | [UDALI layer model](../docs/udali-layer-model.md) |
 | `SIGL-NN` | Signal Stack row (1–12) | [`signal-stack-compliance.md`](signal-stack-compliance.md) |
 | `SURF:<name>` | Filled surface column attestation | [`signal-stack-compliance.md`](signal-stack-compliance.md) |
 

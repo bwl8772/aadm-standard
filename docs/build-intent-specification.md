@@ -69,7 +69,7 @@ Use BIS-lite when the change spans services, touches AUTH or contracts, or invol
 | [BIS-lite](../templates/bis-lite.md) | Shared build intent for engineering |
 | [Customer story](../templates/customer-story.md) | Narrative slice from the user’s perspective |
 | [Use case](../templates/use-case.md) | Structured interaction description |
-| [Layer map](../templates/layer-map.md) | Detailed [UDALI](udali-personas.md) placement; optional [L1–L22](udali-22-layer-model.md) callouts (can nest inside BIS-lite) |
+| [Layer map](../templates/layer-map.md) | Detailed [UDALI](udali-personas.md) placement; optional [L1–L20](udali-layer-model.md) callouts (can nest inside BIS-lite) |
 | [Acceptance criteria](../templates/acceptance-criteria.md) | May mirror or extend section 7 of BIS-lite |
 
 ---
@@ -89,5 +89,5 @@ For a worked example of adjacent artifacts, see [`examples/ai-task-assistant/`](
 - [Architecture principles](architecture-principles.md)  
 - [AUTH-aware delivery](auth-aware-delivery.md)  
 - [UDALI coding personas](udali-personas.md)  
-- [UDALI 22-layer model](udali-22-layer-model.md)  
+- [UDALI layer model](udali-layer-model.md)  
 - [Repository scope](repository-scope.md)  

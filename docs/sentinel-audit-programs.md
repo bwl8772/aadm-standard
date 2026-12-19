@@ -4,7 +4,7 @@
 
 **Purpose of this document:** Scope and requirements for two **launchable audit programs** hosts may expose as distinct Sentinel passes:
 
-1. **UDALI audit** — placement, boundaries, and collaboration-map discipline (see [UDALI coding personas](udali-personas.md); optional [L1–L22](udali-22-layer-model.md)).  
+1. **UDALI audit** — placement, boundaries, and collaboration-map discipline (see [UDALI coding personas](udali-personas.md); optional [L1–L20](udali-layer-model.md)).  
 2. **AADM audit** — full delivery-model posture, including UDALI **plus** AUTH, enforcement, evidence, testing, and agent-participation governance.
 
 This **standard repo** defines **what each program means** and **what evidence must exist** before calling an audit “complete.” How your organization **runs** an audit (checklists, portals, scripts) is implementation-specific.
@@ -54,7 +54,7 @@ It is **architecture-and-process placement**, not full AUTH catalog conformance 
 
 | Area | Requirement |
 |------|-------------|
-| **Layer / role map** | Artifact ties features or systems to UDALI groupings (and optional layer IDs if you use a 22-slice map). |
+| **Layer / role map** | Artifact ties features or systems to UDALI groupings (and optional layer IDs L1–L20 if you use the numbered map). |
 | **Boundary discipline** | Named interfaces between presentation, application/API, domain, data access, and delivery closure (Integrator); no silent “god path” without documented exception. |
 | **Handoffs** | Designer ↔ Adapter ↔ Logician ↔ Integrator (and Unifier where UI/client involved) have **clear ownership** for the scoped flows. |
 | **Evidence** | Spot-check: representative paths have **tests or reviews** at declared boundaries (or documented gaps). |
@@ -194,7 +194,7 @@ These are **requirements on hosts** that want a literal **“Launch UDALI audit�
 - [What is AADM?](what-is-aadm.md)  
 - [Glossary — TRACE, VERT\_\*, HORI\_\*](glossary.md)  
 - [UDALI coding personas](udali-personas.md)  
-- [UDALI 22-layer model](udali-22-layer-model.md)  
+- [UDALI layer model](udali-layer-model.md)  
 - [AUTH-aware delivery](auth-aware-delivery.md)  
 - [Build intent specification](build-intent-specification.md)  
 - [Repository scope](repository-scope.md)  

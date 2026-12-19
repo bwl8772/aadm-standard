@@ -91,7 +91,7 @@ What **maintainers** get from **depth**. Change, bugs, knowledge, and verificati
 | Vocabulary | What it names |
 |------------|---------------|
 | **Module / Interface / Seam / Adapter / Depth / Leverage / Locality** (this doc) | Design vocabulary for one module under review. |
-| **UDALI L1–L22** | Placement — *where* in the architecture a module belongs. |
+| **UDALI L1–L20** | Placement — *where* in the architecture a module belongs. |
 | **AUTH-NN** | Obligations — *what* must be enforced. |
 | **SEAM-NN** (catalog) | Auditable handoff archetypes — *which crossings to scope.* |
 | **VERT_** / **HORI_** | Sentinel attestation geometry. |

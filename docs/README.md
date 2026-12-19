@@ -10,7 +10,7 @@ Start at the [project README](../README.md) for positioning, and at [`../GOVERNA
 |-----|---------|
 | [what-is-aadm.md](what-is-aadm.md) | Problem, posture, what AADM is and is not |
 | [udali-personas.md](udali-personas.md) | UDALI coding personas — five delivery groupings (U, D, A, L, I) |
-| [udali-22-layer-model.md](udali-22-layer-model.md) | Optional UDALI L1–L22 lattice |
+| [udali-layer-model.md](udali-layer-model.md) | Optional UDALI L1–L20 lattice plus three overlays |
 | [architecture-principles.md](architecture-principles.md) | Practical principles (incl. Signal Stack per surface) |
 | [build-intent-specification.md](build-intent-specification.md) | PRD / architecture / BIS bridge |
 | [auth-aware-delivery.md](auth-aware-delivery.md) | AUTH discipline with agents |

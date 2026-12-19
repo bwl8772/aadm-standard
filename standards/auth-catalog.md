@@ -454,7 +454,7 @@ Business-critical AI automation MUST run inside an explicitly defined workflow w
 ## How adopters should use this catalog
 
 1. **Map your changes.** For each meaningful change, identify which AUTH controls are touched. Use the layer-by-layer mapping in [`udali-auth-enforcement-mapping.md`](udali-auth-enforcement-mapping.md) as a starting point.
-2. **Place each obligation.** Use the [UDALI personas](../docs/udali-personas.md) and [22-layer model](../docs/udali-22-layer-model.md) to decide where each AUTH lives in your code.
+2. **Place each obligation.** Use the [UDALI personas](../docs/udali-personas.md) and [UDALI layer model](../docs/udali-layer-model.md) to decide where each AUTH lives in your code.
 3. **Bind tests.** Per AUTH-24, each obligation that applies has a paired test. The test, not the document, is the proof.
 4. **Audit through Sentinel.** During assurance passes, cite `AUTH-NN` ids in findings.
 5. **Extend if needed.** Local internal controls are welcome; namespace them clearly (e.g., `ORG-AUTH-01`).

@@ -6,7 +6,7 @@ Covers **no skipped layers** and **separation of concerns** across delivery grou
 
 ## Definition
 
-**Layer boundaries** (in AADM public materials: Unifier, Designer, Adapter, Logician, Integrator—see [`docs/udali-personas.md`](../docs/udali-personas.md) and the optional L1–L22 lattice in [`docs/udali-22-layer-model.md`](../docs/udali-22-layer-model.md)) organize **accountability**. Work belongs primarily where its **invariant lives**. Crossing boundaries happens through **contracts**, not through leaked implementation detail.
+**Layer boundaries** (in AADM public materials: Unifier, Designer, Adapter, Logician, Integrator—see [`docs/udali-personas.md`](../docs/udali-personas.md) and the optional L1–L20 lattice in [`docs/udali-layer-model.md`](../docs/udali-layer-model.md)) organize **accountability**. Work belongs primarily where its **invariant lives**. Crossing boundaries happens through **contracts**, not through leaked implementation detail.
 
 **No skipped layers** means: for material changes, each relevant grouping is considered and documented; silent omission is treated as unowned risk.
 
@@ -53,7 +53,7 @@ Symptom patching: slap validation or AUTH checks at the outer edge while the dom
 3. **Stable edges** — evolve contracts deliberately with compatibility notes.  
 4. **AUTH meaning** — enforce permissions adjacent to domain interpretation, not only in templates.  
 5. **Integration hygiene** — translate external idioms at boundaries; keep cores provider-agnostic.  
-6. **Evidence** — Integrator grouping carries planned QA/deploy validation appropriate to risk.
+6. **Evidence** — the Verification and Release overlays carry planned proof and deploy validation appropriate to risk, across every grouping.
 
 ---
 
@@ -68,5 +68,5 @@ Symptom patching: slap validation or AUTH checks at the outer edge while the dom
 ## Further reading
 
 - [`docs/udali-personas.md`](../docs/udali-personas.md)  
-- [`docs/udali-22-layer-model.md`](../docs/udali-22-layer-model.md)  
+- [`docs/udali-layer-model.md`](../docs/udali-layer-model.md)  
 - [`docs/glossary.md`](../docs/glossary.md)  

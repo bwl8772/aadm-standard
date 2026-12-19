@@ -96,7 +96,7 @@ Every child records its `parent_run_id`, and every spawn is an event on the pare
 | Inter-agent message schema | **Designer** band — **L7 (DTO)** — an agent boundary is a contract boundary ([AUTH-21](auth-catalog.md#auth-21--dto--contract-boundary-authority)) |
 | Trust tagging of agent output | **L17 (middleware)** |
 | Graph recording | **L14 (events)** |
-| Chain tests | **Integrator** band — **L21 (QA / verification)** |
+| Chain tests | **Verification** overlay |
 
 An agent boundary is a [SEAM-15](seam-catalog.md#seam-15--udali-role-handoff-ownership-transfer) ownership transfer and, where authority changes, a `HORI_REALM_BRIDGE` crossing. Treat it with the same seam discipline as any other handoff — meaning survives it or it does not.
 

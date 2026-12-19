@@ -63,7 +63,7 @@ These are not substitutes for server authority — they optimize experience and 
 | Schema, entity, DTO shape, domain meaning | **D** L4–L8 |
 | Persistence, auth enforcement at data boundary | **A** L9–L12 |
 | Orchestration, policies, domain workflows | **L** L13–L16 |
-| HTTP routes, middleware wiring | **I** L17–L22 |
+| HTTP routes, middleware wiring | **I** L17–L20 |
 
 If "business logic" appears in U or I because it was convenient, **hand off** to L or D.
 

@@ -1,7 +1,7 @@
 # Layer map — MatchGrid AI task assistant (example)
 
 _Feature:_ AI-assisted **vague task → structured action plan** with human confirm.  
-_Reference:_ [`docs/udali-personas.md`](../../docs/udali-personas.md); optional [`docs/udali-22-layer-model.md`](../../docs/udali-22-layer-model.md).
+_Reference:_ [`docs/udali-personas.md`](../../docs/udali-personas.md); optional [`docs/udali-layer-model.md`](../../docs/udali-layer-model.md).
 
 ---
 
@@ -38,7 +38,6 @@ Orchestrate a **bounded AI draft** into an **editable structured plan**, persist
 | Item | Notes |
 |------|--------|
 | Data access | Store ephemeral draft metadata + persisted `ActionPlan` |
-| AuthN | Session / token validation on each mutation |
 | AuthZ | Workspace membership checked on draft create and confirm |
 | Caching | **None** v1 |
 
@@ -55,9 +54,16 @@ Orchestrate a **bounded AI draft** into an **editable structured plan**, persist
 | Item | Notes |
 |------|--------|
 | Entrypoints | REST or RPC handlers for draft create, fetch proposal, confirm, discard |
-| QA evidence | Contract tests on schema; integration tests for AUTH isolation; chaos **optional** |
-| Deploy / config | Feature flag `ai_action_plan_v1`; secrets for provider in env |
-| Integration validation | Staging run against AI sandbox; no prod keys in dev |
+| Middleware / identity | Session / token validation on each mutation; identity passed inward to authorization |
+| Gateway | **N/A** — no edge policy beyond the platform default |
+
+### Overlays (across every grouping)
+
+| Overlay | Notes |
+|---------|--------|
+| Verification | Contract tests on schema; integration tests for AUTH isolation; chaos **optional** |
+| Release | Feature flag `ai_action_plan_v1`; secrets for provider in env; staging run against AI sandbox; no prod keys in dev |
+| Observability | Request ID on draft, model call, and confirm; model latency and validation-failure counts (redacted) |
 
 ---
 

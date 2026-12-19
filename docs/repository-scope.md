@@ -14,7 +14,7 @@ This repository does **not** ship MCP server source or duplicate full integratio
 
 ## What lives here
 
-- **Concepts and personas** — [What is AADM?](what-is-aadm.md), [UDALI coding personas](udali-personas.md), optional [L1–L22](udali-22-layer-model.md) slice  
+- **Concepts and personas** — [What is AADM?](what-is-aadm.md), [UDALI coding personas](udali-personas.md), optional [L1–L20](udali-layer-model.md) slice  
 - **Architecture and intent** — [Architecture principles](architecture-principles.md), [Build intent specification](build-intent-specification.md)  
 - **Vocabulary** — [Glossary](glossary.md), including design terms (**Module**, **Interface**, **Seam**) and delivery lanes (**Navigator**, **Investigator**, **Sentinel**) described **without** reference to any particular runtime  
 - **Assurance framing** — [Sentinel audit programs](sentinel-audit-programs.md), [Compliance checklist](compliance-checklist.md)  

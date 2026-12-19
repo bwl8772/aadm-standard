@@ -123,7 +123,7 @@ Findings cite stable namespaces so they dedupe across tools, tickets, and agents
 | `TRACE-NN` | Drift pattern class | [`trace-catalog.md`](trace-catalog.md) |
 | `VERT_*` | Sentinel vertical band | This document |
 | `HORI_*` | Sentinel horizontal kind | This document |
-| `L1`–`L22` | UDALI placement | [UDALI 22-layer model](../docs/udali-22-layer-model.md) |
+| `L1`–`L20` | UDALI placement | [UDALI layer model](../docs/udali-layer-model.md) |
 | `SIGL-NN` | Signal Stack row | [`signal-stack-compliance.md`](signal-stack-compliance.md) |
 | `SURF:<name>` | Filled surface column | [`signal-stack-compliance.md`](signal-stack-compliance.md) |
 

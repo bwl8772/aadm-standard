@@ -4,7 +4,7 @@
 
 ## Purpose
 
-[UDALI](../docs/udali-22-layer-model.md) tells you **where code belongs**. The [AUTH catalog](auth-catalog.md) tells you **what obligations must be enforced**. This document bridges them: for each layer, which AUTH controls are *primarily* enforced there.
+[UDALI](../docs/udali-layer-model.md) tells you **where code belongs**. The [AUTH catalog](auth-catalog.md) tells you **what obligations must be enforced**. This document bridges them: for each layer, which AUTH controls are *primarily* enforced there.
 
 This is not a substitute for designing per-feature placement — it is a default mapping that adopters can ratify or override in their internal standard.
 
@@ -17,27 +17,33 @@ This is not a substitute for designing per-feature placement — it is a default
 | Layer | Name | Responsibility | Forbidden behaviors | Primary AUTH controls |
 |-------|------|----------------|---------------------|------------------------|
 | L1 | UI Implementation | Render UI, handle interaction | Business logic; direct validation of backend rules | AUTH-19 |
-| L2 | Adapter (UI↔DTO) | UI ↔ DTO shaping | Business rules | AUTH-09 |
-| L3 | UI Guards | Route protection, UX safety | Data mutation, backend orchestration | AUTH-19, AUTH-23 |
+| L2 | View model | UI view state and DTO shaping | Business rules | AUTH-09 |
+| L3 | UI Guards and Routing | Route protection, UX safety | Data mutation, backend orchestration | AUTH-19, AUTH-23 |
 | L4 | Database | Persistence, constraints | Business logic | AUTH-03, AUTH-04, AUTH-05 |
-| L5 | Entity | Typed persistence models | External calls | AUTH-04, AUTH-05 |
-| L6 | Domain | Pure business rules, invariants | I/O, DB calls | AUTH-06, AUTH-07 |
+| L5 | Entity | Domain entities and aggregates | External calls | AUTH-04, AUTH-05 |
+| L6 | Domain Rules | Pure business rules, invariants | I/O, DB calls | AUTH-06, AUTH-07 |
 | L7 | DTO | Contracts, validation | Business logic | AUTH-10, AUTH-18, AUTH-21, AUTH-54 *(c)* |
 | L8 | Mapper | Entity ↔ DTO transforms | Business decisions | AUTH-21 |
 | L9 | Repository Interface | Data access contracts | Business logic | AUTH-17 |
 | L10 | Repository | Persistence implementation | Business rules | AUTH-17, AUTH-27 |
-| L11 | Auth | Identity, RBAC, tenancy | Business logic | AUTH-16, AUTH-32, AUTH-33, AUTH-34, AUTH-53 *(c)* |
+| L11 | Authorization | Permission checks, RBAC, tenancy (identity passed in from L17/L20) | Business logic | AUTH-16, AUTH-32, AUTH-33, AUTH-34, AUTH-53 *(c)* |
 | L12 | Cache | Performance | Source-of-truth logic | AUTH-11 |
 | L13 | Service | Orchestration, workflows | UI logic; DTO schema definition | AUTH-06, AUTH-12, AUTH-13, AUTH-14, AUTH-15, AUTH-55 *(c)* |
 | L14 | Events | Async, messaging | Core decision authority | AUTH-25, AUTH-26, AUTH-28, AUTH-29 |
 | L15 | AI Services | Model calls, prompts | Unvalidated output | AUTH-35, AUTH-36, AUTH-37, AUTH-44 *(c)*, AUTH-45 *(c)*, AUTH-46 *(c)*, AUTH-47 *(c)*, AUTH-49 *(c)* |
 | L16 | Integrations | External APIs | Business rules | AUTH-32, AUTH-38, AUTH-39 |
-| L17 | Middleware | Cross-cutting | Business logic | AUTH-30, AUTH-32, AUTH-38 |
+| L17 | Middleware | Request pipeline, authentication | Business logic | AUTH-30, AUTH-32, AUTH-38 |
 | L18 | Controller | HTTP / RPC boundary | Business rules | AUTH-15, AUTH-21 |
 | L19 | Routes | Wiring | Logic execution | — |
 | L20 | Gateway | Exposure, policies | Business logic | AUTH-20, AUTH-38, AUTH-40 |
-| L21 | QA / Verification | Tests | Runtime logic | AUTH-24, AUTH-48 *(c)*, AUTH-50 *(c)*, AUTH-51 *(c)* |
-| L22 | System Integration / Release | CI/CD, release gates | Application logic | AUTH-41, AUTH-43, AUTH-52 *(c)* |
+
+**Overlays (unnumbered, apply across every layer):**
+
+| Overlay | Responsibility | Forbidden behaviors | Primary AUTH controls |
+|---------|----------------|---------------------|------------------------|
+| Verification | Tests and checks mapped to risk | Runtime logic | AUTH-24, AUTH-48 *(c)*, AUTH-50 *(c)*, AUTH-51 *(c)* |
+| Release | CI/CD, config and secrets, release gates | Application logic | AUTH-41, AUTH-43, AUTH-52 *(c)* |
+| Observability | Logs, metrics, traces per layer | Application logic | AUTH-29, AUTH-30 |
 
 ---
 
@@ -83,7 +89,7 @@ This is not a substitute for designing per-feature placement — it is a default
 
 **Forbidden.** No new domain rules in controllers; wire and gate only.
 
-### L21–L22 — QA / Release / Integrator
+### Verification and Release overlays
 
 **Primary enforcement.** Test gates, release gates, environment isolation.
 
@@ -109,20 +115,20 @@ A typical authoritative read-or-write request, in execution order rather than ID
 
 ```
 Request
-   → L19 Routes
    → L20 Gateway        (AUTH-20, AUTH-38, AUTH-40)
+   → L19 Routes
    → L17 Middleware     (AUTH-30, AUTH-32, AUTH-38)
    → L18 Controller     (AUTH-15, AUTH-21)
    → L7  DTO            (AUTH-21)
-   → L11 Auth           (AUTH-16, AUTH-32, AUTH-33, AUTH-34)
+   → L11 Authorization  (AUTH-16, AUTH-32, AUTH-33, AUTH-34)
    → L13 Service        (AUTH-06, AUTH-14, AUTH-25, AUTH-27)
    → L6  Domain         (AUTH-06, AUTH-07)
    → L10 Repository     (AUTH-17, AUTH-27)
    → L4  DB             (AUTH-03, AUTH-04, AUTH-05)
                        ↳ writes audit log per AUTH-29
                        ↳ emits trace per AUTH-30
-   → L21 QA verifies behavior in CI per AUTH-24
-   → L22 Release gates exposure per AUTH-43
+   ⟲ Verification overlay: behavior verified in CI per AUTH-24
+   ⟲ Release overlay: exposure gated per AUTH-43
 ```
 
 An **agent run** (agentic automation), same convention — candidates flagged:
@@ -131,15 +137,15 @@ An **agent run** (agentic automation), same convention — candidates flagged:
 Goal accepted        (AUTH-53 envelope resolved; run record opened per AUTH-29/30)
    → L13 Service     (AUTH-55 workflow state admits the run)
    → L15 AI Services (model proposes a step)
-   → L11 Auth        (AUTH-44 invocation authorized against the AUTH-53 envelope)
+   → L11 Authorization (AUTH-44 invocation authorized against the AUTH-53 envelope)
    → L7  Tool DTO    (AUTH-54 contract validates arguments)
    → effect executes (AUTH-25 idempotency; AUTH-14 gate if irreversible)
    → L15             (result re-enters context as data per AUTH-46; AUTH-45 budgets checked)
    → loop until a declared terminal state
-   → L21 Verification (AUTH-48 output evaluated; AUTH-50 completion verified; AUTH-49 claims grounded)
+   ⟲ Verification overlay (AUTH-48 output evaluated; AUTH-50 completion verified; AUTH-49 claims grounded)
    → L13              (AUTH-55 gate advances the workflow on recorded results)
    → failures captured to the corpus per AUTH-51
-   → L22 configuration changes re-qualify per AUTH-52
+   ⟲ Release overlay: configuration changes re-qualify per AUTH-52
 ```
 
 Numeric AUTH IDs are stable identifiers; **execution order follows this pipeline, not ID sort order**.
@@ -152,7 +158,7 @@ Numeric AUTH IDs are stable identifiers; **execution order follows this pipeline
 - **Designer (L4–L8).** No workflow orchestration; no HTTP handlers.
 - **Adapter (L9–L12).** No lifecycle or approval business rules — orchestrate in L13.
 - **Logician (L13–L16).** No DTO schema ownership; no raw unvalidated AI output to clients.
-- **Integrator (L17–L22).** No new domain rules — wire and gate only.
+- **Integrator (L17–L20).** No new domain rules — wire and gate only.
 
 ---
 
@@ -170,6 +176,6 @@ This mapping is a default. Adopters may override per AUTH or per layer; override
 ## Related
 
 - [`auth-catalog.md`](auth-catalog.md) — full AUTH catalog
-- [UDALI 22-layer model](../docs/udali-22-layer-model.md) — layer definitions
+- [UDALI layer model](../docs/udali-layer-model.md) — layer definitions
 - [UDALI personas](../docs/udali-personas.md) — five collaboration bands
 - [`udali-layer-boundaries.md`](udali-layer-boundaries.md) — boundary discipline

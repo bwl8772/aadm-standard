@@ -142,7 +142,7 @@ The promotion argument requires, at minimum: completion and incompletion rates, 
 | Metric definition and computation | **Logician** band — **L13 (service)** over the run record store |
 | Run record emission | **L14 (events)** — see [`agent-run-record.md`](agent-run-record.md) |
 | Route recording | **L15 (AI services)** |
-| Evaluation fixtures and adversarial suites | **Integrator** band — **L21 (QA / verification)** |
+| Evaluation fixtures and adversarial suites | **Verification** overlay |
 | Rung decisions | Governance, per [`human-in-the-loop.md`](human-in-the-loop.md) |
 | Dashboards and alerts | **Unifier** band — renders; never derives a verdict ([`guidance-feedback-seam.md`](guidance-feedback-seam.md)) |
 

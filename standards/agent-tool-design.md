@@ -105,7 +105,7 @@ This holds even for tools reading the system's own database, because the rows ma
 | Tool authorization at invocation | **Adapter** band — **L11 (auth)** |
 | Tool implementation reaching a domain operation | **Logician** band — **L13 (service)**; a tool calls a service, it does not reimplement one |
 | Tool registry and dispatch | **L15 (AI services)**, with normalization at [SEAM-04](seam-catalog.md#seam-04--identity-normalization-alias--canonical--case) / [SEAM-05](seam-catalog.md#seam-05--dispatch--orchestration-composition) |
-| Tool contract tests | **Integrator** band — **L21 (QA / verification)** |
+| Tool contract tests | **Verification** overlay |
 
 A tool MUST NOT contain business logic of its own. Duplicated rules in a tool are the agentic form of [HANDOFF-03](handoff-patterns.md) shadow types: the tool path and the ordinary application path drift, and the agent gets the stale one.
 

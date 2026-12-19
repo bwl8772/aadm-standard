@@ -93,7 +93,7 @@ A loop with no step 7 does not terminate; it merely usually stops.
 | Agent loop, budget enforcement, context assembly | **Logician** band — primary home is **L15 (AI services)** |
 | Tool authorization, trust classification on ingress | **Adapter** band — **L11 (auth)** and **L17 (middleware)** |
 | Run record persistence and emission | **L14 (events)**, with audit storage per your retention policy |
-| Harness verification | **Integrator** band — **L21 (QA / verification)** |
+| Harness verification | **Verification** overlay |
 | Presentation of run state to users | **Unifier** band — renders state; never derives it |
 
 The wrapper is **not** presentation-layer code, and it is not a utility folder beside the prompt. It is a named module with an interface, per [`module-interface-seam-vocabulary.md`](module-interface-seam-vocabulary.md).

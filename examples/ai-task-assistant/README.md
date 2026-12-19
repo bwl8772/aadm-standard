@@ -17,7 +17,7 @@ The name **MatchGrid** and domain **matchgrid.co** are used here as a **plausibl
 1. **Outcome first** — README and [`story.md`](story.md) lead with value.  
 2. **User story** — Canonical “As a / I want / so that” line.  
 3. **Acceptance criteria** — Observable checks in [`use-case.md`](use-case.md) and [`bis-lite.md`](bis-lite.md).  
-4. **[UDALI](../../docs/udali-personas.md) delivery mapping** — Five groupings in [`layer-map.md`](layer-map.md) (optional [`docs/udali-22-layer-model.md`](../../docs/udali-22-layer-model.md) L1–L22).  
+4. **[UDALI](../../docs/udali-personas.md) delivery mapping** — Five groupings in [`layer-map.md`](layer-map.md) (optional [`docs/udali-layer-model.md`](../../docs/udali-layer-model.md) L1–L20).  
 5. **Basic schema** — [`sample-schema.json`](sample-schema.json) for a draft action plan payload.  
 6. **Mock validation record** — [`mock-validation-record-example.md`](mock-validation-record-example.md): **fabricated** JSON, clearly labeled; **the public standard repo does not execute validation for you.**
 

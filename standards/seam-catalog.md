@@ -11,7 +11,7 @@ SEAM answers one question: **what handoff are we proving?** It does not answer:
 | **AUTH-NN** | What **obligation** must be enforced? (governance) |
 | **TRACE-NN** | What **drift class** failed? (defect pattern) |
 | **VERT_** / **HORI_** | What is the **attestation geometry** (depth and boundary kind)? |
-| **L1–L22** | Where does code **belong**? (UDALI placement) |
+| **L1–L20** | Where does code **belong**? (UDALI placement) |
 | **Feathers seam** (lowercase) | Where can behavior be **substituted** at a Module Interface? (design vocabulary) |
 
 A single finding can — and often should — cite several families together:
@@ -188,7 +188,7 @@ Persistent-only traces miss classes **D** and **E** unless SEAM-04 (Identity Nor
 
 **Anchor lifecycle.** A or D depending on whether the value is stored.
 
-**Typical mapping.** VERT_APP · HORI_SCHEMA · L6 (Domain), L13 (Service), L22 (Read model).
+**Typical mapping.** VERT_APP · HORI_SCHEMA · L6 (Domain), L13 (Service), L12 (Cache / read model).
 
 **Related AUTH.** AUTH-22, AUTH-11.
 
@@ -284,7 +284,7 @@ Persistent-only traces miss classes **D** and **E** unless SEAM-04 (Identity Nor
 
 **Anchor lifecycle.** A — Persistent (config); B — Durable contract (flag schema).
 
-**Typical mapping.** VERT_PLATFORM · L17 (Middleware), L22 (System Integration).
+**Typical mapping.** VERT_PLATFORM · L17 (Middleware), Release overlay.
 
 **Related AUTH.** AUTH-41, AUTH-42.
 

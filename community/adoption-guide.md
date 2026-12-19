@@ -8,14 +8,14 @@ Run a one-hour workshop using:
 
 - [`docs/what-is-aadm.md`](../docs/what-is-aadm.md)  
 - [`docs/udali-personas.md`](../docs/udali-personas.md)  
-- [`docs/udali-22-layer-model.md`](../docs/udali-22-layer-model.md)  
+- [`docs/udali-layer-model.md`](../docs/udali-layer-model.md)  
 - [`docs/glossary.md`](../docs/glossary.md) — include **Module**, **Interface**, **Seam**, and delivery lanes (**Navigator** / **Investigator** / **Sentinel**)
 
 Outcome: shared understanding of layers, roles, and review routing.
 
 ## 2. Map your reality
 
-Create an internal appendix: **your systems ↔ [UDALI](../docs/udali-personas.md) groupings** (optional [L1–L22](../docs/udali-22-layer-model.md)). Expect disagreement early; converge on a working map.
+Create an internal appendix: **your systems ↔ [UDALI](../docs/udali-personas.md) groupings** (optional [L1–L20](../docs/udali-layer-model.md)). Expect disagreement early; converge on a working map.
 
 ## 3. Wire templates into your workflow
 

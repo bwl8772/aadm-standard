@@ -14,7 +14,7 @@ AADM is a **structured way to deliver AI-assisted systems** so that speed does n
 - **AUTH catalog** — 56 obligation controls (AUTH-00..55) grouped into 20 authority domains (19 and 20 are candidate). See [`standards/auth-catalog.md`](standards/auth-catalog.md).
 - **SEAM catalog** — 16 auditable handoff archetypes (SEAM-00..15). See [`standards/seam-catalog.md`](standards/seam-catalog.md).
 - **TRACE catalog** — 13 data-contract drift patterns (TRACE-01..13). See [`standards/trace-catalog.md`](standards/trace-catalog.md).
-- **UDALI placement** — five collaboration bands (Unifier, Designer, Adapter, Logician, Integrator) and an optional 22-layer lattice (L1–L22). See [`docs/udali-personas.md`](docs/udali-personas.md) and [`docs/udali-22-layer-model.md`](docs/udali-22-layer-model.md).
+- **UDALI placement** — five collaboration bands (Unifier, Designer, Adapter, Logician, Integrator) and an optional layer lattice (L1–L20 plus three overlays). See [`docs/udali-personas.md`](docs/udali-personas.md) and [`docs/udali-layer-model.md`](docs/udali-layer-model.md).
 - **Sentinel attestation geometry** — VERT_*, HORI_*, closure rules. See [`standards/sentinel-program.md`](standards/sentinel-program.md).
 - **Evidence model** — citation namespaces and binding rules so findings dedupe across tools, tickets, and audits. See [`standards/evidence-model.md`](standards/evidence-model.md).
 - **AGENT catalog** — 9 agentic construction failure classes (AGENT-01..09). See [`standards/agentic-failure-modes.md`](standards/agentic-failure-modes.md).
@@ -62,14 +62,14 @@ Lanes do not collapse into each other. Defect-shaped work goes to Investigator f
 
 ## 5. The UDALI delivery model
 
-**UDALI** structures AADM delivery as **five collaboration bands** — Unifier, Designer, Adapter, Logician, Integrator — so teams can discuss *where* a decision belongs and *who* should scrutinize it. Many teams also use **optional finer slices** (numbered L1–L22) inside those groupings.
+**UDALI** structures AADM delivery as **five collaboration bands** — Unifier, Designer, Adapter, Logician, Integrator — so teams can discuss *where* a decision belongs and *who* should scrutinize it. Many teams also use **optional finer slices** (numbered L1–L20) inside those groupings, plus three unnumbered overlays—Verification, Release, Observability—that run across every layer.
 
 Together they cover contracts, validation, authorization posture, integration boundaries, persistence, observability, and shipping. The [`udali-auth-enforcement-mapping.md`](standards/udali-auth-enforcement-mapping.md) shows which AUTH controls live at which layer.
 
 Start here:
 
 - [`docs/udali-personas.md`](docs/udali-personas.md) — five groupings
-- [`docs/udali-22-layer-model.md`](docs/udali-22-layer-model.md) — optional L1–L22 reference
+- [`docs/udali-layer-model.md`](docs/udali-layer-model.md) — optional L1–L20 reference plus overlays
 - [`standards/udali-layer-boundaries.md`](standards/udali-layer-boundaries.md) — boundary discipline
 - [`standards/udali-auth-enforcement-mapping.md`](standards/udali-auth-enforcement-mapping.md) — UDALI ↔ AUTH placement
 
@@ -196,7 +196,7 @@ See [`examples/ai-task-assistant/`](examples/ai-task-assistant/) for a concrete 
 | AI coder playbook (tool-agnostic) | [`docs/ai-coder-playbook.md`](docs/ai-coder-playbook.md) |
 | Hosted MCP (optional) | [`docs/mcp-quickstart.md`](docs/mcp-quickstart.md) · [www.aadm.io](https://www.aadm.io) |
 | AADM overview | [`docs/what-is-aadm.md`](docs/what-is-aadm.md) |
-| UDALI personas + L1–L22 | [`docs/udali-personas.md`](docs/udali-personas.md), [`docs/udali-22-layer-model.md`](docs/udali-22-layer-model.md) |
+| UDALI personas + L1–L20 | [`docs/udali-personas.md`](docs/udali-personas.md), [`docs/udali-layer-model.md`](docs/udali-layer-model.md) |
 | Glossary | [`docs/glossary.md`](docs/glossary.md) |
 
 ---

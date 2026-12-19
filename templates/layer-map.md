@@ -2,7 +2,7 @@
 
 _Map the feature across AADM’s **five public delivery groupings** so reviews and evidence land in the right place. Roles are hats, not job titles._
 
-Reference: [docs/udali-personas.md](../docs/udali-personas.md) (five groupings); optional [docs/udali-22-layer-model.md](../docs/udali-22-layer-model.md) (L1–L22).
+Reference: [docs/udali-personas.md](../docs/udali-personas.md) (five groupings); optional [docs/udali-layer-model.md](../docs/udali-layer-model.md) (L1–L20 plus three overlays).
 
 ---
 
@@ -63,14 +63,23 @@ _Services, workflows, orchestration, AI services, integrations._
 
 ### Integrator (I)
 
-_Controllers, routing, QA, deployment, integration validation—the **I** in **[UDALI](../docs/udali-personas.md)** means **Integrator**._
+_Middleware, controllers, routes, gateway—the **I** in **[UDALI](../docs/udali-personas.md)** means **Integrator** (the request edge)._
 
 | Item | Notes |
 |------|--------|
 | Entrypoints | <!-- HTTP routes, consumers --> |
-| QA evidence | <!-- tests / checks planned --> |
-| Deploy / config | <!-- flags, env, rollout --> |
-| Integration validation | <!-- staging checks against real deps --> |
+| Middleware / identity | <!-- authentication, request IDs, rate limits --> |
+| Gateway | <!-- edge policy, or N/A with reason --> |
+
+### Overlays (across every grouping)
+
+_Unnumbered: Verification, Release, and Observability apply at every layer the change touches._
+
+| Overlay | Notes |
+|---------|--------|
+| Verification | <!-- tests / checks planned per touched layer; missing proof stays unknown --> |
+| Release | <!-- flags, env, secrets, rollout, rollback; staging checks against real deps --> |
+| Observability | <!-- logs, metrics, traces for new failure modes --> |
 
 ---
 
@@ -92,9 +101,10 @@ _Controllers, routing, QA, deployment, integration validation—the **I** in **[
 |----------|---------|
 | **Unifier** | Export button and week picker; clear errors for invalid range; client only requests export—does not assemble CSV |
 | **Designer** | CSV column schema; domain rule “only own entries”; mapping from internal rows → CSV rows |
-| **Adapter** | Repository read for entries; session/auth for member; authorize workspace membership before query; optional short-lived export cache **N/A** |
+| **Adapter** | Repository read for entries; authorize workspace membership before query; optional short-lived export cache **N/A** |
 | **Logician** | Orchestrate validate → query → build file → audit; no external integrations |
-| **Integrator** | `GET` or `POST` export route; integration tests for AUTH + CSV; deploy behind feature flag; validate in staging with prod-like data volume sample |
+| **Integrator** | `GET` or `POST` export route; session authentication in middleware passes member identity inward; gateway **N/A** (no edge policy) |
+| **Overlays** | Verification: integration tests for AUTH + CSV. Release: deploy behind feature flag; validate in staging with prod-like data volume sample. Observability: export count and failure logs with request ID |
 
 ---
 

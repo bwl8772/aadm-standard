@@ -10,7 +10,7 @@ AADM is **community-published guidance**, not an ISO/IEC standard, statutory req
 
 ## UDALI
 
-**U / D / A / L / I** collaboration stances that structure AADM delivery architecture—mnemonic **UDALI**. **I** is **Integrator** (release closure: controllers, QA, deployment, integration validation). See [UDALI coding personas](udali-personas.md). Optional numbered slices (**L1–L22**) subdivide those groupings for discussion; see [UDALI 22-layer model](udali-22-layer-model.md).
+**U / D / A / L / I** collaboration stances that structure AADM delivery architecture—mnemonic **UDALI**. **I** is **Integrator** (the request edge: middleware, controllers, routes, gateway). See [UDALI coding personas](udali-personas.md). Optional numbered slices (**L1–L20**, plus the unnumbered Verification, Release, and Observability overlays) subdivide those groupings for discussion; see [UDALI layer model](udali-layer-model.md).
 
 ## Layer
 
@@ -20,13 +20,15 @@ A **conceptual stratum** of concerns (contracts, validation, persistence, observ
 
 A **collaboration stance**, not a job title. Public buckets:
 
-- **Unifier** — UI safety, user experience, adapter (client/server) boundary clarity  
+- **Unifier** — UI safety, user experience, view models, client/server boundary clarity  
 - **Designer** — schema, DTOs, domain logic, mapping  
-- **Adapter** — repositories, auth, authorization, caching  
+- **Adapter** — repository interfaces (ports), repositories (adapters), authorization, caching  
 - **Logician** — services, workflows, orchestration, AI services, integrations  
-- **Integrator (I)** — controllers, routing, QA, deployment, integration validation  
+- **Integrator (I)** — middleware, controllers, routing, gateway  
 
-See [UDALI coding personas](udali-personas.md) and [UDALI 22-layer model](udali-22-layer-model.md).
+Across all five run three unnumbered **overlays**: **Verification**, **Release**, and **Observability**.  
+
+See [UDALI coding personas](udali-personas.md) and [UDALI layer model](udali-layer-model.md).
 
 ## Module
 
@@ -112,7 +114,7 @@ Short **machine-stable ids** for **scope-of-attestation seams** in assurance wor
 - **`VERT_*`** — coarse vertical hops: `VERT_UI`, `VERT_APP`, `VERT_DOMAIN`, `VERT_DATA`, `VERT_PLATFORM`.  
 - **`HORI_*`** — horizontal boundary kinds: `HORI_SCHEMA`, `HORI_SERVICE`, `HORI_AUTH`, `HORI_EXT`, `HORI_ASYNC`, `HORI_GUIDANCE_FEEDBACK`, `HORI_REALM_BRIDGE`.
 
-They are **not** UDALI **L1–L22** layer numbers. Hosted MCP implementations expose the corresponding input values on `sentinel_closure`. Exact enumerations are **organizational** — this glossary names the concepts only.
+They are **not** UDALI **L1–L20** layer numbers. Hosted MCP implementations expose the corresponding input values on `sentinel_closure`. Exact enumerations are **organizational** — this glossary names the concepts only.
 
 ## AUTH
 

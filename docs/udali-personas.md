@@ -54,8 +54,7 @@ Focus: domain meaning and the shapes that carry it across boundaries.
 Focus: controlled access to data and platform capabilities.
 
 - **Repositories** — persistence access patterns; consistency choices  
-- **Auth** — identity establishment appropriate to your architecture (where your stack places it)  
-- **Authorization** — permission enforcement aligned with domain operations (not “UI-only security”)  
+- **Authorization** — permission checks next to the operations they protect, in domain verbs (not “UI-only security”); identity arrives from the request edge  
 - **Caching** — performance optimizations that must remain correct under AUTH and freshness expectations
 
 ### Logician (L)
@@ -70,13 +69,20 @@ Focus: orchestrated behavior across time and systems—where “what happens nex
 
 ### Integrator (I)
 
-Focus: shipping discipline—what must be true for software to reach users safely (integration of build artifacts into environments users touch, end-to-end validation).
+Focus: the request edge—how the system is entered and governed.
 
+- **Middleware** — request pipeline: authentication, request IDs, rate limits, logging hooks  
 - **Controllers** — HTTP handlers, RPC entrypoints, message consumers—thin edges that delegate inward  
-- **Routing** — traffic rules, API gateways as relevant  
-- **QA** — planned verification (automated tests, exploratory checks) mapped to risk  
-- **Deployment** — promotion, rollback posture, configuration discipline  
-- **Integration validation** — proving external dependencies behave as assumed in target environments  
+- **Routing** — the public API shape: endpoints and dispatch  
+- **Gateway** — edge policy and publish barriers, where your architecture has one  
+
+### Overlays across every grouping
+
+Three concerns are not a grouping of their own: they run across all five.
+
+- **Verification** — tests and checks mapped to risk, at every layer; missing proof stays unknown  
+- **Release** — deploy, config and secrets discipline, rollback, production-like validation  
+- **Observability** — logs, metrics and traces that show each layer working in production  
 
 ---
 
@@ -92,7 +98,8 @@ Typical failure modes:
 | **Designer** | Implicit schemas, unstable DTOs, domain rules scattered or duplicated |
 | **Adapter** | Data access sprawl, AUTH gaps, cache incoherence under edge cases |
 | **Logician** | Hidden orchestration, brittle AI paths, integrations without explicit failure handling |
-| **Integrator** | Untested routing, deploy drift, “works on my machine” integrations |
+| **Integrator** | Fat controllers, unordered middleware, identity checked in the wrong place, ungoverned edge |
+| **Overlays** (Verification, Release, Observability) | Missing proof, deploy drift, failures no one can see in production |
 
 These risks compound under agent-generated churn because defects replicate faster than intuition catches them.
 
@@ -106,9 +113,11 @@ A practical mental sequence:
 
 1. **Intent and coherence (Unifier-heavy)** — Who experiences this? What must never happen by mistake? Where does the client boundary sit?  
 2. **Domain truth and contracts (Designer-heavy)** — What entities and rules apply? What crosses boundaries as DTOs/schemas?  
-3. **Access and enforcement (Adapter-heavy)** — How is identity established and authorization enforced next to real operations? How is data read/written and cached safely?  
+3. **Access and enforcement (Adapter-heavy)** — How is authorization enforced next to real operations? How is data read/written and cached safely?  
 4. **Behavior through time (Logician-heavy)** — What services/workflows/integration calls execute? How do AI-invoking paths stay bounded?  
-5. **Shipping proof (Integrator-heavy)** — What controllers/routes expose this? What QA proves it? How is it deployed and validated against real integrations?
+5. **Request edge (Integrator-heavy)** — What gateway, routes, middleware and controllers expose this, and where is identity established?
+
+Across all five: what **verification** proves it, how is it **released** and rolled back, and how will you **observe** it in production?
 
 Real teams iterate—early spikes may start mid-stack—but **promotion to production** should recover missing evidence rather than pretending skipped areas “don’t apply.”
 
@@ -146,9 +155,13 @@ Use this per meaningful change (adjust wording to your program). Check **N/A** o
 ### Integrator
 
 - [ ] Controllers/routes remain thin; delegation matches grouping responsibilities  
-- [ ] QA evidence planned and executed for the risk level  
-- [ ] Deployment notes include rollback/feature-flag posture if used  
-- [ ] Integration validation performed in an environment representative of production constraints
+- [ ] Identity established at the edge and passed inward to authorization  
+
+### Overlays
+
+- [ ] Verification evidence planned and executed for the risk level  
+- [ ] Release notes include rollback/feature-flag posture if used; validated in an environment representative of production constraints  
+- [ ] Observability: new failure modes emit logs, metrics or traces
 
 ---
 
@@ -164,17 +177,17 @@ If something ships without clearing its relevant groupings, you are accepting **
 
 ---
 
-## Relationship to “22 layers”
+## Relationship to the layer model
 
-Many teams subdivide these five groupings into finer slices for discussion (historically toward **~22** concerns across intent, contracts, validation, persistence, observability, pipeline, and operations). That finer map is optional. The **five public groupings** remain the accountability spine: they decide **what kind of review** a change needs.
+Many teams subdivide these five groupings into finer slices for discussion: **20 layers in five bands, plus three overlays (Verification, Release, Observability) that run across every layer**. That finer map is optional. The **five public groupings** remain the accountability spine: they decide **what kind of review** a change needs.
 
-For a **numbered L1–L22** slice list, zone grouping, and per-layer deep dive, see **[UDALI 22-layer model](udali-22-layer-model.md)**.
+For the **numbered L1–L20** slice list, overlays, zone grouping, and per-layer deep dive, see **[UDALI layer model](udali-layer-model.md)**.
 
 ---
 
 ## Further reading
 
-- [UDALI 22-layer model](udali-22-layer-model.md) — L1–L22 reference aligned to these personas  
+- [UDALI layer model](udali-layer-model.md) — L1–L20 reference aligned to these personas  
 - [Architecture principles](architecture-principles.md)  
 - [AUTH-aware delivery](auth-aware-delivery.md)  
 - [Build intent specification](build-intent-specification.md)  

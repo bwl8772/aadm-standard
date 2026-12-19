@@ -89,10 +89,10 @@ At minimum, for any change touching a restricted area:
 
 | Concern | Owner |
 |---------|-------|
-| Zone declaration and its enforcement | **Integrator** band — **L22 (system integration / release)**; the gate lives with release authority |
+| Zone declaration and its enforcement | **Release** overlay; the gate lives with release authority |
 | Schema-change constraints | **Designer** band — **L5 (entity)** and the migration path |
 | AUTH-code change rules | **Adapter** band — **L11 (auth)** |
-| Validation gate in CI | **L21 (QA / verification)** |
+| Validation gate in CI | **Verification** overlay |
 
 Development authority is a **release-time** control. Placing it only in a contributing guide leaves it to memory; placing it only in an agent's prompt leaves it to the model ([`agentic-failure-modes.md`](agentic-failure-modes.md) AGENT-01).
 

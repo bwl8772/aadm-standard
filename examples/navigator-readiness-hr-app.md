@@ -84,4 +84,4 @@ No single production incident was pasted—but the thread treated **ambiguous co
 3. Map validation intent to **your** `package.json` scripts and contract tests—do not assume template script names exist.  
 4. Run aggregate **`go`/`ci`** or targeted **`vitest`** (or equivalent) on the contracts and guards you touched.
 
-For **[UDALI](../docs/udali-personas.md)** and optional **[L1–L22](../docs/udali-22-layer-model.md)**, see the standard docs index.
+For **[UDALI](../docs/udali-personas.md)** and optional **[L1–L20](../docs/udali-layer-model.md)**, see the standard docs index.

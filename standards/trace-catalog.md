@@ -85,7 +85,7 @@ Critical fields (3–5):
 
 For each field:
   Field name (canonical):
-  UDALI touch layers (L1–L22, only those that matter):
+  UDALI touch layers (L1–L20, only those that matter):
   Sentinel bands touched (if closure run): VERT_* / HORI_* from sentinel_closure output
   Seam checklist (wire↔DTO / DTO↔domain / …): PASS | FAIL | DEFERRED — notes + paths
 
